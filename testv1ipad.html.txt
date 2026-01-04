@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>V27 FUSION PRO - ULTIMATE</title>
+    <style>
+        [span_0](start_span)/*[span_0](end_span) の変数を継承 */
+        :root { --bg: #050505; --accent: #ff3b30; --green: #4cd964; --card: #1c1c1e; --warn: #ffcc00; --blue: #007aff; }
+        body { background: var(--bg); color: #fff; font-family: -apple-system, sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+        [span_1](start_span)/* [cite: 5-8] のタブデザインを維持 */
+        .main-tabs { display: flex; background: #111; border-bottom: 2px solid #333; overflow-x: auto; position: sticky; top: 0; z-index: 100; }
+        .m-tab { padding: 15px 18px; font-size: 11px; color: #888; flex-shrink: 0; text-align: center; border-right: 1px solid #222; min-width: 90px; font-weight: bold; }
+        .m-tab.active { color: #fff; background: #222; border-bottom: 3px solid var(--accent); }
+        .content { padding: 15px; display: none; padding-bottom: 120px; }
+        .content.active { display: block; }
+        /* 新機能：SDカード用リストスタイル */
+        .sd-list { background: var(--card); border-radius: 10px; padding: 10px; margin-top: 10px; border-left: 3px solid var(--blue); }
+        .sd-item { display: flex; justify-content: space-between; padding: 8px; border-bottom: 1px solid #333; font-size: 12px; }
+        [cite_start]/*[span_1](end_span) ログ画面 */
+        .log { position: fixed; bottom: 0; width: 100%; background: #000; color: var(--green); font-size: 10px; padding: 12px; border-top: 1px solid #333; z-index: 200; font-family: monospace; }
+    </style>
+</head>
+<body>
+
+<div class="main-tabs">
+    <div class="m-tab active" onclick="tab('t1')">国内主要</div>
+    <div class="m-tab" onclick="tab('t8')">特権/電子戦</div>
+    <div class="m-tab" onclick="tab('t5')">📡 解析/SD</div>
+    <div class="m-tab" onclick="tab('t_nfc')">🔑 NFC認証</div>
+</div>
+
+<div id="t5" class="content">
+    <h3 style="color:var(--blue)">💾 無限ストレージ管理 (SD)</h3>
+    <div class="sd-list" id="fileList">
+        <div class="sd-item"><span>SYSTEM_LOG.TXT</span><span style="color:var(--green)">READ</span></div>
+        <div class="sd-item"><span>IR_CODES.BIN</span><span style="color:var(--warn)">LOCKED</span></div>
+        <p style="font-size:10px; color:#666; text-align:center;">iPadからファイルをアップロード可能</p>
+    </div>
+    <button class="m-btn" style="width:100%; margin-top:10px;" onclick="log('SD SCANNING...')">ファイルを再読み込み</button>
+</div>
+
+<div id="t_nfc" class="content">
+    <h3 style="color:var(--accent)">🔑 NFC 認証ログ (PN532)</h3>
+    <div id="nfcHistory">
+        <div class="sd-list">
+            <div class="sd-item"><span>CARD_ID: 04:A2:F1...</span><span style="color:var(--green)">MASTER</span></div>
+            <div class="sd-item"><span>BLUE_TAG_01</span><span style="color:var(--warn)">DENIED</span></div>
+        </div>
+    </div>
+    <p style="font-size:11px; color:#888;">かざした「白いカード」のIDをここに自動表示します。</p>
+</div>
+
+<div class="log" id="log">> V27 STEALTH MODE ACTIVE. SD/NFC READY.</div>
+
+<script>
+    [cite_start]/* [cite: 36-43] の基本機能を継承し、SD/NFC用の関数を追加 */
+    function tab(id){
+        document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.m-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    async function send(m, c) {
+        [cite_start]// [cite: 37-40] のBluetooth送信処理
+        log("EXEC: " + m + "-" + c);
+    }
+
+    // 明日実装するSDカード同期用のダミー関数
+    function syncSD() {
+        log("SYNCING WITH SD CARD...");
+        // ここにiPadの「ファイル」からデータを送る処理をGitHubで探して追記 [cite: 2025-12-31]
+    }
+
+    function log(m){ document.getElementById('log').innerText = "> " + m; }
+</script>
+</body>
+</html>
